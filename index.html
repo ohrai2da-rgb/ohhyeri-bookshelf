@@ -125,7 +125,8 @@ html.calm *,html.calm *::before,html.calm *::after{transition:none!important;ani
 html.calm .reveal{opacity:1;transform:none}
 html.calm .panel .tome{animation:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
-@media (max-width:900px){.intro{grid-template-columns:1fr}.shelf{justify-content:flex-start;overflow-x:auto}.chap{grid-template-columns:1fr}.panel{min-height:420px}}
+ @media (max-width:600px){.top{height:auto;padding:8px 0;gap:8px}.brand{font-size:16px}.ctrl .btn{font-size:12px;padding:4px 8px;min-height:32px}.intro h1{font-size:24px}.intro .lead{font-size:14px}.intro .purpose{font-size:12px}.titles{height:44px}.track span{font-size:22px}.rib .tag{font-size:10px;min-width:14px;padding:0 3px}.under p{font-size:12px}.evs{font-size:12px}}
+@media (max-width:900px){.intro{grid-template-columns:1fr}.shelf{justify-content:center;overflow-x:clip}.chap{grid-template-columns:1fr}.panel{min-height:420px}}
 @media (prefers-reduced-motion:reduce){.panel .tome{animation:none}}
 </style>
 </head>
@@ -231,11 +232,11 @@ function layout(){
  const maxExtra=Math.max(...books.map(b=>nat(b.c)[0]-nat(b.a)[0]));
  const avail=shelf.clientWidth, availH=Math.max(260,innerHeight*.62);
  s=Math.max(1,Math.min(Math.floor(avail/(spineSum+maxExtra)),Math.floor(availH/220)));
- if(innerWidth<=760)s=2;
+ if(avail<(spineSum+maxExtra)){s=Math.max(.5,Math.floor(avail/(spineSum+maxExtra)*100)/100)}
  root.style.setProperty('--s',s);shelf.style.setProperty('--g',(s*6)+'px');
  books.forEach(b=>{[b.a,b.c].forEach(im=>{const [w,h]=nat(im);im.style.width=w*s+'px';im.style.height=h*s+'px'})});
  placeDecor();
- document.querySelectorAll('.tome img.cvr').forEach(im=>{const [w,h]=nat(im);const k=innerWidth>=2400?3:2;im.style.width=w*k+'px';im.style.height=h*k+'px';im.parentElement.style.setProperty('--d',(k*16)+'px')});
+ document.querySelectorAll('.tome img.cvr').forEach(im=>{const [w,h]=nat(im);let k=innerWidth>=2400?3:2;const pw=im.closest('.panel').clientWidth;if(w*k>pw*.62)k=Math.max(.8,Math.floor(pw*.62/w*100)/100);im.style.width=w*k+'px';im.style.height=h*k+'px';im.parentElement.style.setProperty('--d',Math.round(k*16)+'px')});
 }
 const DEC={window:document.getElementById('d-window'),plant:document.getElementById('d-plant'),hang:document.getElementById('d-hang'),right:document.getElementById('d-right'),notes:document.getElementById('d-notes'),dust:document.getElementById('d-dust')};
 Object.entries(DEC).forEach(([k,im])=>{im.src=SP.decor[k]});
