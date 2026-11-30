@@ -321,5 +321,20 @@ Promise.all([...document.images].filter(i=>i.src).map(im=>im.decode().catch(()=>
 select(cur);
 }
 </script>
+<!-- Supabase 연결 -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = 'https://zeyqkuuvsmzingxrwqsf.supabase.co';
+
+const SUPABASE_KEY = 'REMOVED_API_KEY';
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+console.log('Supabase client initialized');
+</script>
 </body>
 </html>
