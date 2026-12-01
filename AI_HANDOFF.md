@@ -68,6 +68,7 @@ ChatGPT와 Claude가 번갈아 작업할 때 **지금 어디까지 왔는지**�
 | ~2026-11-30 | ChatGPT | Supabase 프로젝트 생성·연결 안내, `index.html`에 클라이언트 연결 코드 추가 안내, `connection_test` 테이블 생성, RLS 정책 설정(`Allow public read`: SELECT, anon, USING(true) — 시험용 테이블에만), GitHub 공동 개발 환경 구축 안내 | Console에서 `connection_test` 데이터 1개 조회 성공 (status 200, error null) | Supabase 추가 기능 미정 |
 | 2026-12-01 | Claude | 웹사이트 구조 분석(`index.html` 수정 없음), Vercel 연결·배포 상태 확인, `PROJECT_CONTEXT.md`·`AI_HANDOFF.md` 작성 | Vercel 최근 배포 READY, `main` 자동 배포 연결 확인 | Supabase 추가 기능 결정(사용자), 책 내용 교체 |
 | 2026-12-02 | Claude | `whale-cover-preview` 브랜치: 고래·상어·범고래 책을 책 외곽선 기준으로 배경 제거해 투명 이미지(`whale-book.webp`, `shark-book.webp`, `orca-book.webp`)로 분리, `index.html`에서 세 책은 다각형 자르기 대신 이 이미지를 사용(수달 책은 기존 방식 그대로), 책 레이어에 그림자 추가. `main`은 수정하지 않음 | 실제 브라우저(Chromium)에서 4개 페이지 확인: 마우스 이동 시 배경 위치 그대로, 책만 3D로 기울어짐, 가로 스크롤 0 | 미리보기 확인 후 `main` 반영 여부 사용자 결정 |
+| 2026-12-02 | Claude | `whale-cover-preview`: 상어·범고래·수달 책 표지 색 변경(사용자 요청). 49a5070의 실행 중 색칠 스크립트는 사각형 영역 기준이라 그림 일부까지 초록으로 얼룩져서 삭제하고, 미리 색을 바꾼 이미지로 교체 — 금색 테두리 안 그림은 그대로, 바깥 표지·책등·책갈피 파란 부분만 변경. 상어=보라, 범고래=와인, 수달=숲초록(`otter-color.webp`, 자르는 방식은 기존 그대로) | 로컬 브라우저에서 4개 페이지 확인: 그림 색 유지, 배경 고정, 책만 3D 기울기 | 색 확정 후 `main` 반영 여부 사용자 결정 |
 
 ### 기록 쓰는 법
 
