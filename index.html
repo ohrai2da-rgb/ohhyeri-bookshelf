@@ -134,7 +134,7 @@ html.calm .panel .tome{animation:none}
 @media (max-width:900px){.intro{grid-template-columns:1fr}.shelf{justify-content:center;overflow-x:clip}.chap{grid-template-columns:1fr}.panel{min-height:420px}}
 @media (prefers-reduced-motion:reduce){.panel .tome{animation:none}}
 </style>
-<style>.panel.whale-panel{background:#30221c}.panel.whale-panel .bg{object-fit:contain;image-rendering:auto}.panel.whale-panel .tome,.panel.whale-panel .cap{visibility:hidden}</style></head>
+<style>.panel.whale-panel{background:#30221c}.panel.whale-panel .bg{object-fit:contain;image-rendering:auto;transition:transform .18s ease-out;transform:perspective(1100px) rotateX(var(--wx,0deg)) rotateY(var(--wy,0deg)) scale(var(--ws,1))}.panel.whale-panel .tome{visibility:hidden}.panel.whale-panel .cap{z-index:2}.panel.whale-panel[data-theme="ch-1"] .bg{filter:hue-rotate(-35deg)}.panel.whale-panel[data-theme="ch-2"] .bg{filter:hue-rotate(38deg)}.panel.whale-panel[data-theme="ch-3"] .bg{filter:hue-rotate(170deg) saturate(.78)}html.calm .panel.whale-panel .bg{transform:none!important}@media(prefers-reduced-motion:reduce){.panel.whale-panel .bg{transform:none!important}}</style></head>
 <body>
 <div class="wrap">
 <header class="top">
@@ -220,7 +220,7 @@ books.forEach((b,i)=>{
 track.innerHTML=books.map(b=>`<span>${b.t}</span>`).join('<i>✧</i>');
 document.getElementById('chapters').innerHTML=order.map((k,n)=>{const b=books.find(x=>x.key===k),d=INFO[k],nx=order[(n+1)%order.length],nb=books.find(x=>x.key===nx);return `<section class="chap" id="${k}" aria-labelledby="${k}-h" style="--pg:${PG[k]}">
 <div class="bar"><a href="#shelf">← 책장으로 (Esc)</a><span>${d.kind}</span></div>
-<div class="panel${k==='about'?' whale-panel':''}" aria-hidden="true"><img class="bg" src="${k==='about'?encodeURI('./고래고래.webp'):SP.scenes[k]}" alt=""><div class="tome" style="--sc:${SPC[k]}"><div class="bk-back"></div><div class="bk-top"></div><div class="bk-pages"></div><div class="bk-spine"></div><img class="cvr" src="${b.wide||b.cover}" alt="" data-k="${k}"></div><span class="cap">[▸] ${b.t}</span></div>
+<div class="panel whale-panel" data-theme="${k}" aria-hidden="true"><img class="bg" src="${({'about':encodeURI('./고래고래.webp'),'ch-1':'./shark.png','ch-2':'./orca.png','ch-3':'./otter.png'})[k]||SP.scenes[k]}" alt=""><div class="tome" style="--sc:${SPC[k]}"><div class="bk-back"></div><div class="bk-top"></div><div class="bk-pages"></div><div class="bk-spine"></div><img class="cvr" src="${b.wide||b.cover}" alt="" data-k="${k}"></div><span class="cap">[▸] ${b.t}</span></div>
 <div class="info reveal">
 <p class="tag">[ 책 제목 + 지은이 ]</p>
 <h2 id="${k}-h">${b.t}</h2><p class="by">+ by 오혜리 +</p><p class="krt">${d.kr}</p>
@@ -336,5 +336,5 @@ const supabaseClient = window.supabase.createClient(
 
 console.log('Supabase client initialized');
 </script>
-</body>
+<script>document.querySelectorAll('.panel.whale-panel').forEach(p=>{p.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=p.getBoundingClientRect();p.style.setProperty('--wx',((.5-(e.clientY-r.top)/r.height)*12)+'deg');p.style.setProperty('--wy',(((e.clientX-r.left)/r.width-.5)*16)+'deg');p.style.setProperty('--ws','1.025')});p.addEventListener('pointerleave',()=>{p.style.setProperty('--wx','0deg');p.style.setProperty('--wy','0deg');p.style.setProperty('--ws','1')})});</script></body>
 </html>
