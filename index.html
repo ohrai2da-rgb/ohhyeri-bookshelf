@@ -134,7 +134,12 @@ html.calm .panel .tome{animation:none}
 @media (max-width:900px){.intro{grid-template-columns:1fr}.shelf{justify-content:center;overflow-x:clip}.chap{grid-template-columns:1fr}.panel{min-height:420px}}
 @media (prefers-reduced-motion:reduce){.panel .tome{animation:none}}
 </style>
-</head>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Galmuri11&display=swap');
+:root{--bg:#30291d;--ink:#f2d88c;--muted:#d3b778;--dim:#a68b54;--line:#96703c;--focus:#fff0a8}
+body{background-color:#30291d;background-image:var(--wall);image-rendering:pixelated}
+.top{border-color:#99713a}.brand,.track span,.thanks{font-family:monospace;font-weight:bold;letter-spacing:.04em}.intro h1,.chap h2,.krt{font-family:Galmuri11,monospace}.btn{background:#674b2b;border-color:#b38a46;box-shadow:3px 3px #211b14;color:#f5df9c}.btn:hover{background:#f4dc91;color:#54371c}.room{background-color:#403322;background-image:var(--wood);background-size:384px 192px;border-top:8px solid #6b4726;border-bottom:5px solid #241a12;box-shadow:inset 0 5px #a17b42,inset 0 -5px #8d602e}.beam{opacity:.35}.plank{box-shadow:0 4px #261b13,0 7px #70502c}.book img{filter:sepia(.18) saturate(.82)}.rib .tag{background:#e8c577;color:#573b21}.under{border-color:#99713a}.chap{color:#583b20}.chap::before{background-color:#d4ad60;background-image:var(--paper);background-size:384px 384px;border-top:9px solid #92602b;border-bottom:9px solid #92602b;box-shadow:inset 0 4px #efcb78,inset 0 -4px #b48035}.chap .bar,.tag,.rows,.rows li{border-color:#a57838}.chap .bar a,.tag,.rows b,.chap h2{color:#583b20}.panel{border-radius:0;border:6px solid #9c6b32;box-shadow:0 3px #eac273,0 6px #845525,inset 0 0 0 3px #e5b65d}.panel .bg{filter:sepia(.25) saturate(.78)}.panel .cap{background:#d6ad62;color:#56391f}.info .tag{background:var(--paper);background-color:#c39a4e;padding:6px 10px}.rows li.evrow{background:#efcf83}.chap .btn{background:#e6bf70;color:#57391d;border-color:#98662e;box-shadow:3px 3px #a77938}.foot{background-color:#30291d;background-image:var(--wall)}.one,.rows li{line-height:1.8}
+</style></head>
 <body>
 <div class="wrap">
 <header class="top">
@@ -336,5 +341,7 @@ const supabaseClient = window.supabase.createClient(
 
 console.log('Supabase client initialized');
 </script>
-</body>
+<script>
+(()=>{let seed=8723;const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);function texture(w,h,base,colors,wood){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,w,h);for(let i=0;i<w*h*.27;i++){let a=Math.floor(rand()*w),b=Math.floor(rand()*h);x.fillStyle=colors[Math.floor(rand()*colors.length)];x.fillRect(a,b,wood?2+Math.floor(rand()*12):1+Math.floor(rand()*2),1)}if(wood){for(let y=0;y<h;y+=24){x.fillStyle='#2c2017';x.fillRect(0,y,w,2);x.fillStyle='#765231';x.fillRect(0,y+2,w,1)}}else{for(let i=0;i<16;i++){let a=Math.floor(rand()*w),b=Math.floor(rand()*h);x.fillStyle='#c9a052';for(let j=0;j<16;j++){let xx=a+Math.floor(rand()*12),yy=b+Math.floor(rand()*8);if((xx+yy)%2===0)x.fillRect(xx,yy,1,1)}}}const o=document.createElement('canvas');o.width=w*3;o.height=h*3;const z=o.getContext('2d');z.imageSmoothingEnabled=false;z.drawImage(c,0,0,o.width,o.height);return 'url('+o.toDataURL()+')'}const root=document.documentElement;root.style.setProperty('--paper',texture(128,128,'#d4ad60',['#d0a75a','#d9b468','#dcb86c','#cba254'],false));root.style.setProperty('--wood',texture(128,64,'#483524',['#523b25','#65472b','#3b2b20','#76502d'],true));root.style.setProperty('--wall',texture(128,64,'#30291d',['#352c20','#29241a','#3b3021'],true));})();
+</script></body>
 </html>
