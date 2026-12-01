@@ -67,6 +67,7 @@ ChatGPT와 Claude가 번갈아 작업할 때 **지금 어디까지 왔는지**�
 | ~2026-11-30 | Claude | 픽셀아트 책장 웹사이트 디자인 및 `index.html` 코드 작성 | 실제 웹사이트 접속 및 책장 화면 표시: 사용자와 ChatGPT가 확인 | 책 내용 시안 → 실제 내용 교체 |
 | ~2026-11-30 | ChatGPT | Supabase 프로젝트 생성·연결 안내, `index.html`에 클라이언트 연결 코드 추가 안내, `connection_test` 테이블 생성, RLS 정책 설정(`Allow public read`: SELECT, anon, USING(true) — 시험용 테이블에만), GitHub 공동 개발 환경 구축 안내 | Console에서 `connection_test` 데이터 1개 조회 성공 (status 200, error null) | Supabase 추가 기능 미정 |
 | 2026-12-01 | Claude | 웹사이트 구조 분석(`index.html` 수정 없음), Vercel 연결·배포 상태 확인, `PROJECT_CONTEXT.md`·`AI_HANDOFF.md` 작성 | Vercel 최근 배포 READY, `main` 자동 배포 연결 확인 | Supabase 추가 기능 결정(사용자), 책 내용 교체 |
+| 2026-12-02 | Claude | `whale-cover-preview` 브랜치: 고래·상어·범고래 책을 책 외곽선 기준으로 배경 제거해 투명 이미지(`whale-book.webp`, `shark-book.webp`, `orca-book.webp`)로 분리, `index.html`에서 세 책은 다각형 자르기 대신 이 이미지를 사용(수달 책은 기존 방식 그대로), 책 레이어에 그림자 추가. `main`은 수정하지 않음 | 실제 브라우저(Chromium)에서 4개 페이지 확인: 마우스 이동 시 배경 위치 그대로, 책만 3D로 기울어짐, 가로 스크롤 0 | 미리보기 확인 후 `main` 반영 여부 사용자 결정 |
 
 ### 기록 쓰는 법
 
