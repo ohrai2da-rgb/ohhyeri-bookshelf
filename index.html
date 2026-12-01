@@ -221,7 +221,7 @@ const RIB={about:'#E6C26A','ch-1':'#7FB2EE','ch-2':'#F06A5A','ch-3':'#6CCB86'};
 const label=b=>INFO[b.key]?`${INFO[b.key].kind} 「${b.t}」 ${INFO[b.key].kr}`:`장식용 책 「${b.t}」`;
 books.forEach((b,i)=>{
  const bt=document.createElement('button');bt.type='button';bt.className='book';bt.dataset.i=i;bt.setAttribute('aria-pressed','false');bt.setAttribute('aria-label',label(b));
- const a=new Image();a.src=b.spine;a.alt='';a.className='sp';const c=new Image();c.src=b.cover;c.alt='';c.className='cv';
+ const a=new Image();a.src=b.spine;a.alt='';a.className='sp';const c=new Image();c.src=b.cover;c.alt='';c.className='cv';if(FRONT[b.key]){c.dataset.logicalCover='1';c.style.objectFit='fill';}
  bt.append(a,c);
  if(INFO[b.key]){const rb=document.createElement('span');rb.className='rib';rb.style.setProperty('--rc',RIB[b.key]);rb.innerHTML=`<span class="tag">${INFO[b.key].kind.slice(0,1)}</span>`;bt.prepend(rb)}
  shelf.append(bt);b.el=bt;b.a=a;b.c=c;
@@ -240,15 +240,16 @@ document.getElementById('chapters').innerHTML=order.map((k,n)=>{const b=books.fi
 </div></section>`}).join('');
 let s=2;
 function nat(img){return [img.naturalWidth,img.naturalHeight]}
+const shelfNat=im=>im.dataset.logicalCover==='1'?[152,214]:nat(im);
 function layout(){
  if(!books.every(b=>b.a.naturalWidth&&b.c.naturalWidth))return;
  const spineSum=books.reduce((t,b)=>t+nat(b.a)[0]+6,0);
- const maxExtra=Math.max(...books.map(b=>nat(b.c)[0]-nat(b.a)[0]));
+ const maxExtra=Math.max(...books.map(b=>shelfNat(b.c)[0]-nat(b.a)[0]));
  const avail=shelf.clientWidth, availH=Math.max(260,innerHeight*.62);
  s=Math.max(1,Math.min(Math.floor(avail/(spineSum+maxExtra)),Math.floor(availH/220)));
  if(avail<(spineSum+maxExtra)){s=Math.max(.5,Math.floor(avail/(spineSum+maxExtra)*100)/100)}
  root.style.setProperty('--s',s);shelf.style.setProperty('--g',(s*6)+'px');
- books.forEach(b=>{[b.a,b.c].forEach(im=>{const [w,h]=nat(im);im.style.width=w*s+'px';im.style.height=h*s+'px'})});
+ books.forEach(b=>{[b.a,b.c].forEach(im=>{const [w,h]=shelfNat(im);im.style.width=w*s+'px';im.style.height=h*s+'px'})});
  placeDecor();
  document.querySelectorAll('.tome img.cvr').forEach(im=>{const [w,h]=nat(im);let k=innerWidth>=2400?3:2;const pw=im.closest('.panel').clientWidth;if(w*k>pw*.62)k=Math.max(.8,Math.floor(pw*.62/w*100)/100);im.style.width=w*k+'px';im.style.height=h*k+'px';im.parentElement.style.setProperty('--d',Math.round(k*16)+'px')});
 }
