@@ -134,7 +134,11 @@ html.calm .panel .tome{animation:none}
 @media (max-width:900px){.intro{grid-template-columns:1fr}.shelf{justify-content:center;overflow-x:clip}.chap{grid-template-columns:1fr}.panel{min-height:420px}}
 @media (prefers-reduced-motion:reduce){.panel .tome{animation:none}}
 </style>
-</head>
+<style>
+:root{--bg:#30241e;--ink:#fff0ce;--muted:#d9bd94;--dim:#b59a79;--line:#92704c}
+body{background:repeating-linear-gradient(90deg,#30241e 0 38px,#35271f 38px 40px); }
+.wrap{max-width:1250px}.top{border-color:#ad8251;height:auto;padding:16px 0}.brand{letter-spacing:.12em}.btn{box-shadow:3px 3px 0 #805b3c;background:#493527;border-color:#c69c65;color:#fff0ce}.intro{padding:32px 0 14px}.intro h1{font-size:40px}.room{margin:0;border:8px solid #825536;box-shadow:0 0 0 4px #211811,inset 0 0 0 4px #b88a55;background:repeating-linear-gradient(0deg,#443024 0 42px,#4b3527 42px 44px);padding-bottom:8px}.bleed{margin-left:0;margin-right:0}.plank{border-bottom:5px solid #251910}.under{padding:20px 0 32px}.chap{min-height:0;margin:44px 0 70px;padding:20px 30px 40px;gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:linear-gradient(90deg,#e9d3a5 0%,#fff1cf 47%,#a88a60 49.8%,#fff1cf 50.4%,#f4e2b8 100%);border:8px solid #74452e;box-shadow:0 5px 0 #c8ad7e,0 10px 0 #6e472e,0 16px 0 #201611;isolation:isolate}.chap::before{display:none}.chap .bar{border-color:#a38a64}.panel{border-radius:0;min-height:460px;border:4px solid #8a6846;box-shadow:4px 4px 0 #b79b70}.info{padding:12px 12px 12px 8px}.chap h2{font-size:clamp(30px,4vw,55px);color:#543c29}.chap .btn{background:#e4c99b;color:#503823;border-color:#886344;box-shadow:3px 3px 0 #b69b73}.rows li{border-color:#c1a77e}.tag{color:#785a3b;border-color:#c1a77e}.foot{border-top:3px solid #b88a55}.storybook-motto{text-align:center;color:#f5dba8;font-family:"Nanum Myeongjo",serif;padding:16px;border:4px double #b88a55;margin:20px auto 8px;max-width:520px;background:#493326}.chap:target{animation:storybook-open .45s steps(6)}@keyframes storybook-open{from{transform:scaleX(.85);opacity:.5}to{transform:scaleX(1);opacity:1}}@media(max-width:900px){.chap{grid-template-columns:1fr;background:#f7e6bf;padding:14px}.panel{min-height:320px}.intro h1{font-size:30px}.info{padding:4px}.room{border-width:4px}}
+</style></head>
 <body>
 <div class="wrap">
 <header class="top">
@@ -151,6 +155,7 @@ html.calm .panel .tome{animation:none}
 <p class="purpose">채용 담당자에게 제가 맡은 일을 끝까지 해내는 사람이라는 것을 실제 경험으로 보여 드리려고 만든 책장입니다. 책을 누르면 표지가 꺼내지고 그 책의 이야기로 바로 이동합니다.</p>
 </section>
 
+<p class="storybook-motto">섬세함은 언젠가 감동시킨다</p>
 <div class="titles" aria-hidden="true"><div class="track" id="track"></div></div>
 
 <h2 class="sr">활동 책장</h2>
