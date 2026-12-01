@@ -278,7 +278,7 @@ function placeDecor(){
 }
 let cur=HERO;
 function select(i,focus){
- books.forEach((b,k)=>{b.el.classList.toggle('open',k===i);b.el.setAttribute('aria-pressed',String(k===i))});
+ books.forEach((b,k)=>{b.el.classList.toggle('open',k===i&&!!INFO[b.key]);b.el.setAttribute('aria-pressed',String(k===i))});
  const spans=[...track.querySelectorAll('span')];spans.forEach((sp,k)=>sp.classList.toggle('on',k===i));
  const box=track.parentElement.getBoundingClientRect().width,sp=spans[i];
  track.style.transform=`translateX(${Math.round(box/2-(sp.offsetLeft+sp.offsetWidth/2))}px)`;
@@ -287,8 +287,10 @@ function select(i,focus){
  else{now.textContent=`꺼낸 책: 「${b.t}」 — 장식용 책으로, 아직 쓰고 있는 책입니다. 다시 누르거나 Esc를 누르면 처음 책으로 돌아갑니다.`;readlink.href='#ch-1';readlink.textContent='책장 자세히 읽기 ↓'}
  if(focus)b.el.focus();
 }
-function go(key){const sec=document.getElementById(key);if(!sec)return;const calm=root.classList.contains('calm')||matchMedia('(prefers-reduced-motion: reduce)').matches;
- setTimeout(()=>{sec.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});const h=document.getElementById(key+'-h');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}},calm?0:380)}
+let scrollRun=0;
+function go(key){const sec=document.getElementById(key);if(!sec)return;const calm=root.classList.contains('calm')||matchMedia('(prefers-reduced-motion: reduce)').matches;const run=++scrollRun;
+ setTimeout(()=>{if(run!==scrollRun)return;const h=document.getElementById(key+'-h');const finish=()=>{if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}};if(calm){sec.scrollIntoView({behavior:'instant',block:'start'});finish();return}const start=scrollY,end=Math.min(sec.getBoundingClientRect().top+start,document.documentElement.scrollHeight-innerHeight),duration=1500;let t0;function frame(t){if(run!==scrollRun)return;if(t0===undefined)t0=t;const p=Math.min(1,(t-t0)/duration),ease=p*p*(3-2*p);window.scrollTo({top:start+(end-start)*ease,behavior:'instant'});if(p<1)requestAnimationFrame(frame);else finish()}requestAnimationFrame(frame)},calm?0:380)}
+['wheel','touchstart','pointerdown','keydown'].forEach(type=>addEventListener(type,()=>{scrollRun++},{passive:true}));
 shelf.addEventListener('click',e=>{const x=e.target.closest('.book');if(!x)return;const i=+x.dataset.i;const b=books[i];
  if(INFO[b.key]){cur=i;select(cur);go(b.key)}else{cur=(cur===i)?HERO:i;select(cur)}});
 shelf.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur!==HERO){const k=cur;cur=HERO;select(cur);books[k].el.focus()}else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();cur=(cur+(e.key==='ArrowRight'?1:-1)+books.length)%books.length;select(cur,true)}});
