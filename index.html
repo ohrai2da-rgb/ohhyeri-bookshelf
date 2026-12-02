@@ -134,7 +134,7 @@ html.calm .panel .tome{animation:none}
 @media (max-width:900px){.intro{grid-template-columns:1fr}.shelf{justify-content:center;overflow-x:clip}.chap{grid-template-columns:1fr}.panel{min-height:420px}}
 @media (prefers-reduced-motion:reduce){.panel .tome{animation:none}}
 </style>
-<style>.panel.whale-panel{background:#30221c}.panel.whale-panel .bg{object-fit:cover;transform:none!important}.panel.whale-panel .tome{visibility:hidden}.panel.whale-panel .cap{z-index:4}.marine-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transform:perspective(1100px) rotateX(var(--wx,0deg)) rotateY(var(--wy,0deg));transition:transform .15s ease-out;z-index:2}html.calm .marine-layer{transform:none!important}.marine-layer.cut{filter:drop-shadow(10px 14px 10px rgba(20,12,6,.45))}@media(prefers-reduced-motion:reduce){.marine-layer{transform:none!important}}</style></head>
+<style>.panel.whale-panel{background:#30221c}.panel.whale-panel .bg{object-fit:cover;transform:none!important}.panel.whale-panel .tome{visibility:hidden}.panel.whale-panel .cap{z-index:4}.marine-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transform:perspective(1100px) rotateX(var(--wx,0deg)) rotateY(var(--wy,0deg));transition:transform .15s ease-out;z-index:2}html.calm .marine-layer{transform:none!important}.marine-layer.cut{filter:drop-shadow(10px 14px 10px rgba(20,12,6,.45))}@media(prefers-reduced-motion:reduce){.marine-layer{transform:none!important}}</style><style>.firstfacts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:#eee7d8}.firstfacts b{color:#f5d69b;margin-right:6px}.storypaper{background:#f5ead4;color:#33281f;padding:clamp(16px,2vw,28px);border:3px double #98774e;border-radius:3px;margin:16px 0 22px;line-height:1.85}.storypaper p+p{margin-top:12px}.storytiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-top:20px}.storytiles div{border:1px solid #ad9673;padding:10px;text-align:center;display:grid;gap:4px}.storytiles span{font-size:28px}.storytiles b{font-size:13px}.firstfacts a{color:#eee7d8}.chap .storypaper{max-width:100%}</style></head>
 <body>
 <div class="wrap">
 <header class="top">
@@ -147,8 +147,8 @@ html.calm .panel .tome{animation:none}
 
 <section class="intro" aria-label="소개">
 <h1>오혜리</h1>
-<p class="lead">한 권씩 끝까지 읽어 내듯, 맡은 일을 끝까지 해내는 사람입니다.</p>
-<p class="purpose">채용 담당자에게 제가 맡은 일을 끝까지 해내는 사람이라는 것을 실제 경험으로 보여 드리려고 만든 책장입니다. 책을 누르면 표지가 꺼내지고 그 책의 이야기로 바로 이동합니다.</p>
+<p class="lead">섬세함은 언젠가 감동시킨다.</p>
+<p class="purpose">ALEPH 교육 과정의 동료와 평가자에게 저의 경험과 취향, 가치관을 소개하는 책장입니다.</p><div class="firstfacts"><span><b>소개</b> 차분함 · 섬세함</span><span><b>활동</b> ALEPH · Linux 실습</span><a href="#ch-3"><b>근거</b> 해양 테마 웹사이트 제작 기록 →</a></div>
 </section>
 
 <div class="titles" aria-hidden="true"><div class="track" id="track"></div></div>
@@ -163,7 +163,7 @@ html.calm .panel .tome{animation:none}
 
 <div class="under">
 <p id="now" aria-live="polite"></p>
-<ul class="evs" aria-label="근거 미리보기"><li><b>근거</b></li><li><a href="#ch-1">과제 제출 기록 화면</a></li><li><a href="#ch-2">직접 만든 용어 단어장</a></li><li><a href="#ch-3">친구들이 남긴 의견 목록</a></li></ul>
+<ul class="evs" aria-label="근거 미리보기"><li><b>근거</b></li><li><a href="#ch-1">인증 실습 결과</a></li><li><a href="#ch-2">서버 구축 경험</a></li><li><a href="#ch-3">책장 제작 기록</a></li></ul>
 <a class="btn" id="readlink" href="#about">이 책 자세히 읽기 ↓</a>
 </div>
 
@@ -173,12 +173,12 @@ html.calm .panel .tome{animation:none}
 <div class="plank" id="plank2" aria-hidden="true"></div>
 <div class="fin">
 <p class="thanks" id="contact-h">Thanks for opening my page.</p>
-<p class="thanks-kr">책장을 끝까지 둘러봐 주셔서 감사합니다. 아래로 편하게 연락 주세요.</p>
+<p class="thanks-kr">제 이야기를 끝까지 읽어 주셔서 감사합니다.</p>
 <ul class="contact">
 <li><span class="lab">GitHub</span><a href="https://github.com/ohrai2da-rgb" target="_blank" rel="noopener">github.com/ohrai2da-rgb ↗</a></li>
-<li><span class="lab">Email</span><a href="mailto:ohrai2da@gmail.com">ohrai2da@gmail.com</a></li>
+
 </ul>
-<p class="sample">지금 책에 적힌 문장은 시안용 예시입니다. 다음 단계에서 실제 내용으로 바꿉니다.</p>
+<p class="sample">섬세함은 언젠가 감동시킨다.</p>
 </div>
 </footer>
 </div>
@@ -188,20 +188,7 @@ html.calm .panel .tome{animation:none}
 <script>
 {
 const SP=JSON.parse(document.getElementById('sprites').textContent);
-const INFO={
- about:{kind:"0권 · 안내",kr:"책장에 대하여",one:"누구에게, 무엇을, 어디까지 보여 주는 책장인지 적었습니다.",
-  rows:[["대상과 목적","채용 담당자에게 제가 맡은 일을 끝까지 해내는 사람이라는 것을 보여 줍니다."],["공개하는 것","관심 분야, 작업물, 취미"],["공개하지 않는 것","전화번호, 집 주소, 학교 이름"]],
-  ev:"공개하지 않기로 한 정보는 화면뿐 아니라 소스 코드에도 넣지 않았습니다."},
- "ch-1":{kind:"1권 · 장점",kr:"끝까지 해내기",one:"3개월 과정의 과제를 하나도 빠짐없이 기한 안에 냈습니다.",
-  rows:[["상황","3개월 교육 과정에서 매주 새로운 과제가 주어졌습니다."],["행동","과제마다 통과 기준을 표로 옮기고, 하루 단위로 나눠 체크했습니다."],["결과","모든 과제를 기한 안에 제출했습니다."]],
-  ev:"과제 제출 기록 화면 (이름·기관 이름은 가림)"},
- "ch-2":{kind:"2권 · 장점",kr:"처음도 겁내지 않기",one:"비전공자로 시작해 2주 만에 첫 웹페이지를 혼자 배포했습니다.",
-  rows:[["상황","비전공자로 처음 코드를 배우게 되었습니다."],["행동","모르는 용어를 저만의 단어장에 쉬운 말로 다시 적었습니다."],["결과","2주 만에 첫 웹페이지를 혼자 배포했습니다."]],
-  ev:"직접 만든 용어 단어장 한 쪽"},
- "ch-3":{kind:"3권 · 장점",kr:"사람을 잘 살피기",one:"친구들의 불편을 듣고 작은 웹앱을 만들어 실제로 쓰게 했습니다.",
-  rows:[["상황","친구들과 일상을 나눌 편한 공간이 없다는 이야기를 들었습니다."],["행동","불편한 점을 하나씩 물어보고, 작은 웹앱을 만들었습니다."],["결과","친구들이 3일 동안 실제로 쓰고 기능 의견을 남겼습니다."]],
-  ev:"친구들이 남긴 의견 목록 (이름은 가림)"}
-};
+const INFO={"about":{"kind":"0권 · 자기소개","kr":"지금의 나를 이루고 있는 이야기","one":"다양한 경험을 통해 저만의 가치관을 만들어 왔습니다.","rows":[["대상과 목적","ALEPH 교육 과정의 동료와 평가자에게 저의 경험과 취향, 가치관을 소개합니다."],["공개 범위","성격과 가치관, 학력·경력 개요, 취미, 교육 경험"],["비공개 범위","전화번호, 이메일, 주소, 학교와 근무지 실명, 개인 사진"]],"ev":"이 책장은 제가 선택한 바다 테마와 자기소개를 담은 제작 결과물입니다.","story":["안녕하세요. 다양한 환경에서 사람들을 만나고 여러 가지 일을 경험하며 살아왔습니다.","정보계열 고등학교를 졸업하고 경찰행정학을 전공했습니다. 식당, 제조업, 카페, 고객 상담 등 다양한 분야에서 일했고, 직접 카페를 운영한 경험도 있습니다.","현재는 SKT ALEPH 교육 과정에서 새로운 분야를 공부하고 있습니다."],"items":[["📚","정보계열 고등학교"],["🎓","경찰행정학 전공"],["☕","카페 근무 및 운영"],["🎧","고객 상담"],["💻","ALEPH 교육"]]},"ch-1":{"kind":"1권 · 나의 태도","kr":"시작한 일은 끝까지","one":"차분함, 진중함, 섬세함을 중요하게 생각합니다.","rows":[["상황","서버 인증 연동 실습에서 약 두 시간 동안 오류가 해결되지 않았습니다."],["행동","오류 메시지와 설정을 반복 확인하고 AI의 도움을 받아 실습했습니다."],["결과","인증 문제를 해결하고 Kerberos 티켓을 확인했습니다."]],"ev":"인증 성공 결과를 확인한 실습 경험","story":["저는 결과뿐 아니라 과정도 중요하게 생각합니다. 작은 부분이라도 놓친 것은 없는지 살피고 맡은 일을 책임감 있게 마무리하려고 노력합니다.","문제가 생기면 왜 그런 문제가 발생했는지 이해하고 싶습니다. 부족한 부분을 알아가고 조금씩 채워 나가는 사람이 되고 싶습니다."],"items":[["🌊","차분함"],["📖","진중함"],["✨","섬세함"]]},"ch-2":{"kind":"2권 · 새로운 도전","kr":"작은 용기가 만드는 변화","one":"익숙하지 않은 분야를 하나씩 배워 가고 있습니다.","rows":[["상황","ALEPH 교육에서 Linux 시스템과 서버 운영을 접했습니다."],["행동","직접 명령어를 실행하고 설정을 확인하며 실습했습니다."],["결과","웹 서버 응답과 NFS 파일 공유를 확인했습니다."]],"ev":"웹 서버 응답 및 공유 파일 읽기 성공이라는 실습 결과","story":["새로운 분야를 공부하는 것이 쉽지만은 않지만, 이전에는 알지 못했던 것을 이해하는 과정이 즐겁습니다.","Linux, 네트워크, 정보보안과 AI를 배우며 문제를 바라보는 시각을 넓히고 있습니다. 작은 도전들이 모여 새로운 가능성을 만들어 낸다고 생각합니다."],"items":[["⚓","교육 시작"],["💻","Linux"],["🧭","네트워크"],["🔐","정보보안"],["🌟","계속되는 배움"]]},"ch-3":{"kind":"3권 · 소중한 것","kr":"다정함과 섬세함에 대하여","one":"섬세함은 언젠가 감동시킨다.","rows":[["상황","나를 소개하는 웹사이트를 만드는 과제가 주어졌습니다."],["행동","좋아하는 해양동물을 선택하고 표지, 색상, 크기와 움직임을 반복 검토했습니다."],["결과","서로 다른 해양동물 표지 네 권을 갖춘 책장을 제작했습니다."]],"ev":"현재 책장과 소스 코드에서 확인할 수 있는 제작 결과","story":["사람을 대할 때 배려와 신뢰, 존중을 중요하게 생각합니다. 다른 사람을 소중히 대하는 만큼 나 자신을 잘 돌보는 것도 중요하다고 생각합니다.","반려견과 시간을 보내고 음악을 듣거나 집안을 정리하는 것을 좋아합니다. 산책과 요리처럼 소소한 일상에서 즐거움을 느낍니다.","사람에게는 따뜻함을, 맡은 일에는 책임감을, 일상에는 작은 행복을 더하며 살아가고 싶습니다."],"items":[["🐕","반려견"],["🎵","음악"],["🏡","집안 정리"],["🌿","산책"],["🛒","마트 나들이"],["🍲","요리"]]}};
 const order=["about","ch-1","ch-2","ch-3"];
 const SPC={about:"linear-gradient(#FFE15A,#F2722C)","ch-1":"#5E92D2","ch-2":"#B8342B","ch-3":"#2F6B45"};
 const PG={about:"#FBD7A4","ch-1":"#BFD8F4","ch-2":"#F6A9A4","ch-3":"#BFE1C7"};
@@ -234,7 +221,7 @@ document.getElementById('chapters').innerHTML=order.map((k,n)=>{const b=books.fi
 <p class="tag">[ 책 제목 + 지은이 ]</p>
 <h2 id="${k}-h">${b.t}</h2><p class="by">+ by 오혜리 +</p><p class="krt">${d.kr}</p>
 <p class="tag">[ 한 줄 요약 ]</p><p class="one">${d.one}</p>
-<p class="tag">[ ${k==='about'?'책장 안내':'상황 · 행동 · 결과'} ]</p>
+<div class="storypaper">${d.story.map(t=>`<p>${t}</p>`).join('')}<div class="storytiles">${d.items.map(([icon,t])=>`<div><span aria-hidden="true">${icon}</span><b>${t}</b></div>`).join('')}</div></div><p class="tag">[ ${k==='about'?'책장 안내':'상황 · 행동 · 결과'} ]</p>
 <ul class="rows">${d.rows.map(r=>`<li><b>${r[0]}</b><span>${r[1]}</span></li>`).join('')}<li class="evrow"><b>근거</b><span>${d.ev}</span></li></ul>
 <div class="nav"><a class="btn" href="#shelf">책장으로 돌아가기 ↑</a><a class="btn" href="#${nx}">다음 책: ${nb.t} →</a></div>
 </div></section>`}).join('');
