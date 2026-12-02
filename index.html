@@ -173,7 +173,18 @@ html.calm .panel .tome{animation:none}
 @keyframes seaBob{50%{transform:translateY(-7px)}}.calm .sea-friend{animation:none!important}
 @media(prefers-reduced-motion:reduce){.sea-friend{animation:none!important}}
 @media(max-width:900px){.chap{padding-bottom:110px}.f0{top:70px;width:48px}.chap .info{background:transparent}.chap .panel{z-index:1}}
-</style><style id="soft-book-surroundings">.chap .panel.whale-panel{background:transparent;box-shadow:none}.chap .panel.whale-panel .bg{opacity:.42;filter:saturate(.72) contrast(.85);mask-image:radial-gradient(ellipse at center,#000 42%,#000b 72%,transparent 100%)}.chap .panel.whale-panel .marine-layer{opacity:1;filter:drop-shadow(0 8px 9px #172a4a55)}.chap .panel.whale-panel .tome{opacity:1}</style></head>
+</style><style id="soft-book-surroundings">.chap .panel.whale-panel{background:transparent;box-shadow:none}.chap .panel.whale-panel .bg{opacity:.42;filter:saturate(.72) contrast(.85);mask-image:radial-gradient(ellipse at center,#000 42%,#000b 72%,transparent 100%)}.chap .panel.whale-panel .marine-layer{opacity:1;filter:drop-shadow(0 8px 9px #172a4a55)}.chap .panel.whale-panel .tome{opacity:1}</style><style id="ocean-coordinated-paper">
+.chap{--o-paper:#eaf4fa;--o-tile:#d2e7f3;--o-ink:#203e5b;--o-border:#759bb7;--o-shadow:#183c6655}
+.chap#ch-1{--o-paper:#f2edf9;--o-tile:#e1d7f1;--o-ink:#44305e;--o-border:#a08ab9;--o-shadow:#35234e55}
+.chap#ch-2{--o-paper:#faedf1;--o-tile:#efd4df;--o-ink:#633047;--o-border:#b78399;--o-shadow:#54233e55}
+.chap#ch-3{--o-paper:#eaf5ef;--o-tile:#d1e9df;--o-ink:#214e48;--o-border:#79a99c;--o-shadow:#174d4955}
+.chap .storypaper{background:var(--o-paper);color:var(--o-ink);border-color:var(--o-border);box-shadow:4px 5px 0 var(--o-shadow)}
+.chap .storytiles div{background:var(--o-tile);color:var(--o-ink);border-color:var(--o-border)}
+.chap .storytext{border-color:var(--o-border)}
+.chap .bar,.chap .btn,.chap .nav .btn{background:var(--o-tile);color:var(--o-ink);border-color:var(--o-border)}
+.chap .bar a{color:var(--o-ink)}
+.chap .btn:hover,.chap .nav .btn:hover{background:var(--o-ink);color:var(--o-paper)}
+</style></head>
 <body>
 <div class="wrap">
 <header class="top">
