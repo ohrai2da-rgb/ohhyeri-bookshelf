@@ -145,6 +145,15 @@ html.calm .panel .tome{animation:none}
 .chap#ch-2::after{background-image:repeating-linear-gradient(45deg,transparent 0 31px,var(--pattern) 32px,transparent 33px 64px),repeating-linear-gradient(-45deg,transparent 0 31px,var(--pattern) 32px,transparent 33px 64px)}
 .chap#ch-3::after{background-image:radial-gradient(ellipse at 0 50%,transparent 55%,var(--pattern) 57%,transparent 61%),radial-gradient(ellipse at 100% 50%,transparent 55%,var(--pattern) 57%,transparent 61%);background-size:48px 36px;opacity:.5}
 .chap .storypaper{box-shadow:0 8px 26px rgba(45,33,28,.08)}
+</style><style>
+.chap{--deep:#243e60;--mid:#8ba9c3;--light:#e5edf3}
+.chap#ch-1{--deep:#493264;--mid:#ae94ca;--light:#eee6f4}
+.chap#ch-2{--deep:#702e48;--mid:#c58c9b;--light:#f5e4df}
+.chap#ch-3{--deep:#305b48;--mid:#93b59c;--light:#eaf0df}
+.chap::before{background:linear-gradient(110deg,var(--deep) 0%,var(--mid) 34%,var(--light) 61%,var(--light) 100%)}
+.chap::after{display:none}
+.chap .bar{background:var(--light);padding:8px 12px;border-radius:5px}
+@media(max-width:900px){.chap::before{background:linear-gradient(165deg,var(--deep),var(--mid) 22%,var(--light) 48%,var(--light))}.chap .info{background:var(--light);border-radius:8px;padding:12px}}
 </style></head>
 <body>
 <div class="wrap">
