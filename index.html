@@ -215,6 +215,28 @@ html.calm .reader-sheet.reader-turn{animation:none!important;transform:none!impo
 @media(prefers-reduced-motion:reduce){.reader-sheet.reader-turn{animation:none!important;transform:none!important;opacity:1!important}}
 @media(max-width:900px){.chap .panel.reader-open{max-width:100%}.chap .reader-shell{grid-template-columns:minmax(0,.23fr) minmax(0,1fr);padding:5px 5px 8px 3px}.chap .reader-sheet{padding:12px}.chap .reader-shell .labdetail{font-size:14px}}
 @media(max-width:480px){.chap .reader-shell{grid-template-columns:1fr}.chap .reader-cover{display:none}.chap .reader-sheet{border-left:1px solid #cba36a;border-radius:8px}.chap .reader-shell .reader-pager button{font-size:12px}}
+</style><style id="reader-layout-v2">
+@media(min-width:901px){
+#chapters .chap{max-width:1280px;margin-inline:auto;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:clamp(24px,3vw,46px);row-gap:22px;padding-inline:clamp(12px,2vw,24px)}
+#chapters .chap .panel.reader-open{align-self:center;margin:32px 0 40px;max-width:none}
+#chapters .chap .info .storypaper{padding:clamp(12px,1.3vw,20px)}
+#chapters .chap .summary-title{font-size:clamp(22px,2.2vw,30px)}
+#chapters .chap .storytiles .labtile{padding-block:9px}
+}
+.chap .reader-shell{grid-template-columns:minmax(0,.47fr) minmax(0,1fr);padding:0 8px 10px 0;border:0;background:transparent;box-shadow:none;align-items:stretch;min-height:clamp(380px,39vw,580px);isolation:isolate;filter:drop-shadow(0 12px 9px #14243c66)}
+.chap .reader-cover{align-self:stretch;display:flex;position:relative;align-items:stretch;justify-content:stretch;padding:0;border:3px solid #d6ad66;border-right:1px solid #a47738;border-radius:10px 2px 3px 12px;background:var(--reader-cover);box-shadow:inset 0 0 0 3px var(--reader-cover),-4px 6px 0 #402c3b,0 10px 0 #bb925e;transform:perspective(950px) rotateY(-12deg) skewY(-3deg);transform-origin:right center;overflow:hidden}
+.chap .reader-cover img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:center;border-radius:6px 0 0 8px;filter:none}
+.chap .reader-sheet{display:flex;flex-direction:column;justify-content:center;border:2px solid #c6a16a;border-left:6px double #a4804f;border-radius:46% 13px 16px 4px / 3% 3% 3% 3%;background:linear-gradient(90deg,#d8bc88 0,#f0ddba 3%,#fff7e7 9%,#fffaf0 60%,#f8e9cb 100%);padding:clamp(16px,2vw,29px) clamp(15px,1.8vw,25px) 35px;box-shadow:inset -4px 0 #e4c69c,inset -8px 0 #f4dfb9,0 4px 0 #f1dcb6,0 7px 0 #ad814b,0 10px 0 #e8cba0,0 13px 0 var(--reader-cover),3px 15px 0 #d6ad66}
+.chap .reader-sheet:before{content:"";position:absolute;inset:9px 13px 13px 12px;border:1px solid #c49d6080;border-radius:24% 7px 10px 3px / 2% 2% 2% 2%;pointer-events:none}
+.chap .reader-sheet:after{content:"✦  〰  ✦";position:absolute;bottom:8px;left:20%;right:12%;text-align:center;color:#8d6736;font-size:13px;pointer-events:none}
+.chap .reader-ornament{color:#89622b;letter-spacing:.35em;margin-bottom:14px;padding-bottom:9px}
+.chap .reader-shell .labdetail{position:relative;line-height:1.7;font-size:clamp(13px,1vw,15px)}
+.chap .reader-shell .labdetail>strong,.chap .reader-shell .reader-heading{font-family:"Nanum Myeongjo",serif;font-size:clamp(17px,1.4vw,22px);text-align:center;color:#40274c;margin-bottom:14px}
+.chap .reader-shell .labdetail figure img{max-height:480px;object-fit:contain}
+.chap .storytiles .labtile[aria-expanded="true"]{outline:2px solid currentColor;outline-offset:-3px;box-shadow:inset 0 0 0 4px #ffffff60;background:var(--o-tile)}
+html.calm .reader-cover{transition:none!important}
+@media(max-width:900px){.chap .reader-shell{min-height:340px;grid-template-columns:minmax(0,.34fr) minmax(0,1fr)}.chap .panel.reader-open{margin:12px 0 22px}.chap .reader-sheet{padding:16px 15px 28px}}
+@media(max-width:480px){.chap .reader-shell{grid-template-columns:1fr;min-height:0;padding:0 4px 8px}.chap .reader-cover{display:none}.chap .reader-sheet{border-left:2px solid #c6a16a;border-radius:9px;padding:16px 14px 28px}.chap .reader-shell .labdetail{font-size:14px}}
 </style></head>
 <body>
 <div class="wrap">
