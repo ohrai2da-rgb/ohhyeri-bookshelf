@@ -347,6 +347,13 @@ html{overflow-anchor:none;scrollbar-gutter:stable}
 #chapters .stable-page-stage{display:flex;flex-direction:column;box-sizing:border-box;width:100%;min-width:0}
 #chapters .stable-page-stage>.storytext{flex:1 0 auto;box-sizing:border-box;margin:0!important;background:linear-gradient(155deg,#514888,#30366e)!important;color:#fff4de!important;border:1px solid #e2bb78!important;border-radius:7px!important;box-shadow:inset 0 0 0 3px #25234f80,0 3px 4px #13183955!important;padding:16px!important}
 @media(min-width:901px){#chapters .chap .panel:not(.reader-open),#chapters .chap .panel.reader-open{align-self:center!important}}
+</style><style id="consistent-story-insets-v8">
+#chapters #ch-1 .trait-page-stage>.storytext{display:block;box-sizing:border-box;padding:16px!important;text-align:left;align-content:start;justify-content:start}
+#chapters #ch-1 .trait-page-stage>.storytext[hidden]{display:none!important}
+#chapters #ch-1 .trait-page-stage>.storytext>p{margin:0!important;padding:0!important;text-align:left;line-height:1.8}
+#chapters #ch-1 .trait-page-stage>.storytext>p[hidden]{display:none!important}
+#chapters #ch-1 .trait-page-stage>.storytext>p:not([hidden])~p:not([hidden]){margin-top:12px!important}
+#chapters .reader-shell .labdetail{overflow-anchor:none;scroll-behavior:auto}
 </style></head>
 <body>
 <div class="wrap">
@@ -464,7 +471,7 @@ const prev=document.createElement('button'),next=document.createElement('button'
 let page=0;
 function renderPage(animate=false){const entry=entries[page];content.replaceChildren();const h=document.createElement('strong'),intro=document.createElement('p');h.className='reader-heading';h.textContent=title;intro.textContent=body;content.append(h,intro);
 if(entry){const section=document.createElement('section'),heading=document.createElement('strong'),desc=document.createElement('p');heading.textContent=entry.name;desc.textContent=entry.result;section.append(heading,desc);if(entry.file){const b=document.createElement('button');b.type='button';b.className='lab-image-open';b.textContent='▧ 실습 이미지 보기';b.addEventListener('click',()=>showLabImage(entries.filter(e=>e.file),entry.file,b));section.append(b);}content.append(section);}
-counter.textContent=(page+1)+' / '+entries.length;prev.disabled=page===0;next.disabled=page>=entries.length-1;nav.hidden=entries.length<=1;
+detail.scrollTop=0;counter.textContent=(page+1)+' / '+entries.length;prev.disabled=page===0;next.disabled=page>=entries.length-1;nav.hidden=entries.length<=1;
 if(animate){const sheet=detail.closest('.reader-sheet');if(sheet){sheet.classList.remove('reader-turn');void sheet.offsetWidth;sheet.classList.add('reader-turn');}}}
 prev.addEventListener('click',()=>{if(page>0){page--;renderPage(true);if(prev.disabled)next.focus({preventScroll:true});}});next.addEventListener('click',()=>{if(page<entries.length-1){page++;renderPage(true);if(next.disabled)prev.focus({preventScroll:true});}});renderPage();}}));labBook.querySelectorAll('.labjump').forEach(b=>b.addEventListener('click',()=>{const tile=tiles[Number(b.dataset.target)];if(tile.getAttribute('aria-expanded')!=='true')tile.click();}));pager.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{const page=Math.max(0,Math.min(3,Number(btn.dataset.page)));paragraphs.forEach((p,i)=>p.hidden=i<page*2||i>=page*2+2);pager.querySelector('span').textContent=(page+1)+' / 4';const [prev,next]=pager.querySelectorAll('button');prev.dataset.page=page-1;next.dataset.page=page+1;prev.disabled=page===0;next.disabled=page===3;if(document.activeElement===prev&&prev.disabled)next.focus({preventScroll:true});if(document.activeElement===next&&next.disabled)prev.focus({preventScroll:true});}));}
 
@@ -478,7 +485,7 @@ for(const [key,id] of [['about','career-detail'],['ch-1','trait-detail'],['ch-2'
  const sheet=document.createElement('div');sheet.className='reader-sheet';const ornament=document.createElement('div');ornament.className='reader-ornament';ornament.setAttribute('aria-hidden','true');ornament.textContent='✧  ✦  ✧';sheet.append(ornament,detail);reader.append(cover,sheet);panel.append(reader);
  function sync(animate=false){const opened=!detail.hidden;reader.hidden=!opened;panel.classList.toggle('reader-open',opened);if(opened&&animate){sheet.classList.remove('reader-turn');void sheet.offsetWidth;sheet.classList.add('reader-turn');}}
  const observer=new MutationObserver(()=>sync());observer.observe(detail,{attributes:true,attributeFilter:['hidden']});sync();
- paper.addEventListener('click',e=>{const control=e.target.closest('button.labtile,button.labjump,a.labjump');if(!control)return;sync(true);if(!detail.hidden){const keyboard=e.detail===0;if(keyboard)reader.focus({preventScroll:true});if(keyboard||matchMedia('(max-width:900px),(pointer:coarse)').matches||control.classList.contains('labjump'))reader.scrollIntoView({block:'nearest',behavior:'instant'});}});
+ paper.addEventListener('click',e=>{const control=e.target.closest('button.labtile,button.labjump,a.labjump');if(!control)return;sync(true);detail.scrollTop=0;sheet.scrollTop=0;reader.scrollTop=0;if(!detail.hidden){const keyboard=e.detail===0;if(keyboard)reader.focus({preventScroll:true});if(keyboard||matchMedia('(max-width:900px),(pointer:coarse)').matches||control.classList.contains('labjump'))reader.scrollIntoView({block:'nearest',behavior:'instant'});}});
 }
 
 let s=2;shelf.classList.remove('ready');
