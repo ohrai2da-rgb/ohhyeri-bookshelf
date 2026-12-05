@@ -237,6 +237,50 @@ html.calm .reader-sheet.reader-turn{animation:none!important;transform:none!impo
 html.calm .reader-cover{transition:none!important}
 @media(max-width:900px){.chap .reader-shell{min-height:340px;grid-template-columns:minmax(0,.34fr) minmax(0,1fr)}.chap .panel.reader-open{margin:12px 0 22px}.chap .reader-sheet{padding:16px 15px 28px}}
 @media(max-width:480px){.chap .reader-shell{grid-template-columns:1fr;min-height:0;padding:0 4px 8px}.chap .reader-cover{display:none}.chap .reader-sheet{border-left:2px solid #c6a16a;border-radius:9px;padding:16px 14px 28px}.chap .reader-shell .labdetail{font-size:14px}}
+</style><style id="moonlit-storybook-v3">
+/* Shared moonlit ocean theme, with readable real HTML content. */
+:root{--moon-gold:#f4d59a;--moon-ink:#fff3d9}
+@media(min-width:901px){.wrap{max-width:1280px!important;padding-inline:24px!important}#chapters .chap{max-width:1180px!important;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px 36px;padding-inline:12px;min-height:0;padding-bottom:88px}#chapters .chap .panel.reader-open{align-self:center;margin:48px 0 24px;transform:translateY(14px)}#chapters .chap .summary-title{font-size:clamp(23px,2.2vw,32px)}.room{max-height:510px}.shelf{--preview-shelf:1}.fin{max-width:1280px}}
+#chapters .chap{--o-paper:#fff1d8;--o-ink:#3b2853;--o-tile:#f1deba;--o-border:#bc955d;--o-shadow:#12163b66;--sea-glow:#9584cf;color:var(--moon-ink)}
+#chapters .chap::before{background:radial-gradient(ellipse at 88% 6%,#e1b0e522 0,transparent 35%),radial-gradient(ellipse at 12% 73%,#9b75c743,transparent 40%),linear-gradient(170deg,#30275b 0%,#333a80 45%,#1e275c 78%,#29467c 100%);}
+#chapters .chap::after{display:block;opacity:.65;background-image:radial-gradient(circle,#ffe4ab 0 1px,transparent 2px),radial-gradient(circle,#c5baf5 0 1px,transparent 2px);background-size:157px 103px,211px 137px;background-position:16px 29px,70px 12px;pointer-events:none}
+#chapters .chap .info{background:transparent!important}
+#chapters .chap .info>.tag{display:none!important}
+#chapters .chap .summary-title,#chapters .chap .one{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;color:#fff1d6!important;text-shadow:0 2px 3px #121337!important}
+#chapters .chap .summary-title{font-family:"Nanum Myeongjo",Georgia,serif;line-height:1.35;margin:0 0 10px!important}
+#chapters .chap .one{line-height:1.65;margin-bottom:16px!important}
+#chapters .chap .bar{background:#222650b8!important;border:1px solid #d8b878!important;color:#fff0ce!important;border-radius:4px}
+#chapters .chap .bar a{color:#fff0ce!important}
+#chapters .chap .storypaper{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;color:#fff1d6!important;margin-top:8px}
+#chapters .chap .storytiles{gap:10px;margin-bottom:14px}
+#chapters .chap .storytiles .labtile{position:relative;min-height:82px;display:grid;justify-items:center;align-content:center;gap:6px;padding:10px 5px;background:linear-gradient(155deg,#514888,#30366e)!important;border:1px solid #e2bb78!important;border-radius:7px!important;color:#fff4de!important;box-shadow:inset 0 0 0 3px #25234f80,0 3px 4px #13183955;overflow:visible}
+#chapters .chap .storytiles .labtile:before,#chapters .chap .storytiles .labtile:after{content:"✧";position:absolute;color:#e8be7e;font-size:10px;line-height:1;pointer-events:none}
+#chapters .chap .storytiles .labtile:before{top:2px;left:3px}#chapters .chap .storytiles .labtile:after{bottom:2px;right:3px}
+#chapters .chap .storytiles .labtile span{font-size:28px!important;line-height:1.2;filter:drop-shadow(0 2px 1px #1b174f)}
+#chapters .chap .storytiles .labtile b{font-size:13px!important;line-height:1.4}
+#chapters .chap .storytiles .labtile[aria-expanded=true]{background:linear-gradient(145deg,#6b4c7c,#40356b)!important;outline:2px solid #ffe3a5!important;outline-offset:-2px!important;box-shadow:0 0 15px #fbc27980,inset 0 0 14px #ffca7640}
+#chapters .chap .storytiles .labtile:focus-visible{outline:3px solid #fff!important;outline-offset:3px!important}
+#chapters .chap .labhint{color:#fff0d5;opacity:1}
+#chapters .chap .storypaper>.storytext,#chapters .chap #strength-evidence{background:linear-gradient(135deg,#fff4dc,#f5e1ba);color:#38264c!important;border:3px double #c29a59!important;border-radius:8px;padding:16px!important;box-shadow:0 4px 0 #9c734855}
+#chapters .chap #strength-evidence>div>div{background:#fff3da!important;color:#38264c!important}
+#chapters .chap .storytext a,#chapters .chap #strength-evidence a{color:#523478!important;text-decoration:underline}
+#chapters .chap .storytext .alephheading,#chapters .chap .storytext .alephsummary{color:#38264c!important}
+#chapters .chap .labpager,#chapters .chap .nav{color:#fff1d6!important}
+#chapters .chap .labpager button,#chapters .chap .nav .btn{background:#33366c!important;color:#fff1d6!important;border:1px solid #e2bb78!important;border-radius:5px;padding:7px 12px}
+#chapters .chap .labpager button:disabled{opacity:.55}
+#chapters .chap .reader-shell{grid-template-columns:minmax(0,.57fr) minmax(0,1fr);min-height:390px;padding:8px 5px 16px 8px;transform:none;filter:drop-shadow(0 15px 12px #15153899)}
+#chapters .chap .reader-cover{border:3px double #efc677;border-radius:12px 3px 9px 16px;transform:perspective(1000px) rotateY(-22deg) skewY(-5deg);background:var(--reader-cover);box-shadow:-6px 5px 0 #563047,-10px 8px 0 #bd9258,0 13px 0 #9b613e;overflow:visible;align-items:stretch}
+#chapters .chap .reader-cover:before{content:"";position:absolute;left:-14px;top:2%;bottom:0;width:16px;border:1px solid #d7ae65;border-radius:12px 0 0 12px;background:linear-gradient(90deg,#25162e,var(--reader-cover) 55%,#f0c978 65%,var(--reader-cover) 80%);z-index:1}
+#chapters .chap .reader-cover img{width:100%;height:100%;object-fit:fill!important;border-radius:8px 0 0 10px}
+#chapters .chap .reader-sheet{justify-content:flex-start;min-height:420px;padding:26px 22px 52px;background:radial-gradient(ellipse at 99% 99%,#d7b6e27a,transparent 28%),radial-gradient(ellipse at 2% 0,#dec0e264,transparent 24%),linear-gradient(90deg,#cba477 0,#f1d8ad 3%,#fff5e0 9%,#fff8e8 70%,#f6ddba 100%);border-radius:16% 10px 12px 5px / 4% 2% 3% 3%;border-left:5px double #b28954;box-shadow:inset -4px 0 #d5b382,inset -8px 0 #f5e0be,0 4px 0 #e9c89a,0 7px 0 #b58455,0 9px 0 #f4dbb4,0 12px 0 #a67447,0 15px 0 var(--reader-cover),3px 17px 0 #d6ad66}
+#chapters .chap .reader-sheet:before{inset:9px 11px 12px 10px;border:2px double #d0a260;border-radius:14% 8px 9px 5px / 3% 2% 2% 2%}
+#chapters .chap .reader-sheet:after{content:"✧ 〰 ✦ 〰 ✧";color:#a27639;bottom:15px}
+#chapters .chap .reader-ornament{font-size:17px;color:#a77534;letter-spacing:.3em}
+#chapters .chap .reader-shell .labdetail{font-size:14px!important;line-height:1.7}
+#chapters .chap .reader-shell .labdetail>strong,#chapters .chap .reader-shell .reader-heading{font-size:20px;color:#42285e!important}
+#chapters .chap .reader-shell .labdetail figure img{max-height:440px}
+@media(max-width:900px){#chapters .chap .reader-shell{grid-template-columns:minmax(0,.38fr) minmax(0,1fr);min-height:0}#chapters .chap .reader-sheet{min-height:320px;padding:20px 16px 40px}#chapters .chap .storytiles .labtile{min-height:72px}#chapters .chap .panel.reader-open{transform:none;margin:14px 0 22px}}
+@media(max-width:480px){#chapters .chap .reader-shell{grid-template-columns:1fr;padding:0 4px 8px}#chapters .chap .reader-cover{display:none}#chapters .chap .reader-sheet{min-height:0;border-radius:8px;padding:17px 14px 37px}#chapters .chap .storytiles .labtile b{font-size:12px!important}}
 </style></head>
 <body>
 <div class="wrap">
@@ -329,7 +373,7 @@ ${OCEAN_DECOR[n]}<div class="bar"><a href="#shelf">← 책장으로 (Esc)</a><sp
 <div class="panel whale-panel" data-theme="${k}" aria-hidden="true"><img class="bg" src="${({'about':encodeURI('./고래고래.webp'),'ch-1':'./shark.png','ch-2':'./orca.png','ch-3':'./otter-color.webp'})[k]||SP.scenes[k]}" alt=""><div class="tome" style="--sc:${SPC[k]}"><div class="bk-back"></div><div class="bk-top"></div><div class="bk-pages"></div><div class="bk-spine"></div><img class="cvr" src="${b.wide||b.cover}" alt="" data-k="${k}"></div></div>
 <div class="info reveal">
 
-<p class="tag">[ 한 줄 요약 ]</p><h2 class="summary-title" id="${k}-h">${d.kr}</h2><p class="one">${d.one}</p>
+<h2 class="summary-title" id="${k}-h">${d.kr}</h2><p class="one">${d.one}</p>
 <div class="storypaper" ${k==='ch-3'?'data-lab-book':''}><div class="storytiles" style="--tile-count:${d.items.length}">${d.items.map(([icon,t],i)=>k==='ch-3'?`<button type="button" class="labtile" data-lab="${i}" aria-expanded="false" aria-controls="lab-detail"><span aria-hidden="true">${icon}</span><b>${t}</b></button>`:`<div><span aria-hidden="true">${icon}</span><b>${t}</b></div>`).join('')}</div>${k==='ch-3'?'<div id="lab-detail" class="labdetail" hidden aria-live="polite"></div><p class="labhint">실습 아이콘을 눌러 자세한 기록을 확인해 보세요.</p>':''}<div class="storytext">${d.story.map((t,i)=>`<p ${(k==='ch-3'||k==='ch-2')&&i>=2?'hidden':''}>${t}</p>`).join('')}</div>${(k==='ch-3'||k==='ch-2')?'<div class="labpager"><button type="button" data-page="0" disabled>◀ 이전 장</button><span aria-live="polite">1 / 4</span><button type="button" data-page="1">다음 장 ▶</button></div>':''}</div>
 <div class="nav"><a class="btn" href="#shelf">책장으로 돌아가기 ↑</a><a class="btn" href="#${nx}">다음 책: ${nb.t} →</a></div>
 </div></section>`}).join('');
