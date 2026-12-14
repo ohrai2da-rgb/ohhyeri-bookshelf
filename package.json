@@ -1,0 +1,9 @@
+{
+  "name": "ohhyeri-bookshelf",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@simplewebauthn/server": "^13.2.2",
+    "pg": "^8.16.3"
+  }
+}

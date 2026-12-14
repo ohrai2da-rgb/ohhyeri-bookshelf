@@ -133,7 +133,52 @@ html.calm .panel .tome{animation:none}
 .top{height:auto;padding:8px 0;gap:8px}.brand{font-size:16px}.ctrl .btn{font-size:12px;padding:4px 8px;min-height:32px}.intro h1{font-size:24px}.intro .lead{font-size:14px}.intro .purpose{font-size:12px}.titles{height:44px}.track span{font-size:22px}.rib .tag{font-size:10px;min-width:14px;padding:0 3px}.under p{font-size:12px}.evs{font-size:12px}}
 @media (max-width:900px){.intro{grid-template-columns:1fr}.shelf{justify-content:center;overflow-x:clip}.chap{grid-template-columns:1fr}.panel{min-height:420px}}
 @media (prefers-reduced-motion:reduce){.panel .tome{animation:none}}
-[data-lab-book] .labtile{font:inherit;color:inherit;background:rgba(100,160,140,.15);border:1px solid rgba(40,100,80,.45);border-radius:8px;padding:12px 5px;cursor:pointer;display:grid;justify-items:center;gap:6px;min-width:0}[data-lab-book] .labtile span{font-size:22px}[data-lab-book] .labtile b{font-size:12px}[data-lab-book] .labtile[aria-expanded=true]{background:rgba(100,160,140,.35);outline:2px solid currentColor;outline-offset:-2px}.labdetail{border:1px solid currentColor;padding:14px;margin:12px 0;line-height:1.65}.labdetail p{margin:6px 0 0}.labhint{font-size:12px;opacity:.8}.labpager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:18px}.labpager button{font:inherit;font-size:13px;color:inherit;background:transparent;border:1px solid currentColor;padding:8px;cursor:pointer}.labpager button:disabled{opacity:.35;cursor:default}[data-lab-book] [hidden]{display:none!important}</style>
+[data-lab-book] .labtile{font:inherit;color:inherit;background:rgba(100,160,140,.15);border:1px solid rgba(40,100,80,.45);border-radius:8px;padding:12px 5px;cursor:pointer;display:grid;justify-items:center;gap:6px;min-width:0}[data-lab-book] .labtile span{font-size:22px}[data-lab-book] .labtile b{font-size:12px}[data-lab-book] .labtile[aria-expanded=true]{background:rgba(100,160,140,.35);outline:2px solid currentColor;outline-offset:-2px}.labdetail{border:1px solid currentColor;padding:14px;margin:12px 0;line-height:1.65}.labdetail p{margin:6px 0 0}.labhint{font-size:12px;opacity:.8}.labpager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:18px}.labpager button{font:inherit;font-size:13px;color:inherit;background:transparent;border:1px solid currentColor;padding:8px;cursor:pointer}.labpager button:disabled{opacity:.35;cursor:default}[data-lab-book] [hidden]{display:none!important}/* 과제 8: 비공개 서재 */
+.vault{padding-top:56px;padding-bottom:48px;background:#1B130E;border-top:2px dashed var(--line)}
+.vault-in{max-width:1100px;margin:0 auto}
+.vault-line{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted);margin:0 0 20px}
+.vault-line .lock{color:#FFD9A8;font-weight:700}
+.vault h2{font-family:"Crimson Text",serif;font-size:clamp(26px,3vw,36px);margin:0 0 8px;color:var(--ink)}
+.vault h3{font-size:17px;margin:18px 0 8px;color:var(--ink)}
+.vault-lead,.vault .muted{color:var(--muted);font-size:14px;line-height:1.6}
+.vault-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:20px}
+#vault-in{display:block}
+#vault-in.hidden,#vault-out.hidden{display:none}
+.vault-box.hidden{display:none}
+.vb-col{border:2px solid var(--line);padding:16px 18px;background:#241913}
+.fld{display:block;font-size:14px;color:var(--ink);margin:10px 0}
+.fld small{color:var(--muted)}
+.fld input,.lab-other input{display:block;width:100%;margin-top:4px;font:inherit;font-size:15px;color:var(--ink);background:#120C08;border:2px solid var(--line);padding:7px 9px;border-radius:0}
+.lab-other input{display:inline-block;width:150px;margin:0}
+.fld input:focus,.lab-other input:focus{outline:3px solid var(--focus);outline-offset:1px}
+.vbtn{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:0;padding:6px 12px;min-height:38px;cursor:pointer;margin:4px 6px 4px 0}
+.vbtn:hover{background:var(--ink);color:var(--bg)}
+.vbtn.primary{background:#FFD9A8;color:#241913;border-color:#FFD9A8;font-weight:700}
+.vbtn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.vbtn:disabled{opacity:.5;cursor:not-allowed}
+.vi-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.items{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.items li{border-left:4px solid #FFD9A8;background:#241913;padding:10px 14px}
+.items .k{font-size:12px;color:#FFD9A8}
+.items b{display:block;margin:2px 0 4px}
+.items p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.tbl{overflow-x:auto}
+.vault table{border-collapse:collapse;width:100%;font-size:13px}
+.vault th,.vault td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.vault th{color:var(--muted);font-weight:600}
+.vault code{font-size:11px;word-break:break-all;color:#CFE3FF}
+.add{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.add .fld{flex:1 1 220px;margin:0}
+.vault-msg{min-height:1.4em;margin:16px 0 0;font-size:14px;color:#FFD9A8}
+.vault-msg.err{color:#FFB3A8}
+.lab{margin-top:28px;border:2px solid var(--line);padding:12px 16px;background:#120C08}
+.lab summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.lab-btns,.lab-tools{margin:10px 0}
+.lab-other{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.chal{font-size:12px;color:var(--muted);padding-left:22px}
+.chal code{color:#CFE3FF}
+.log{white-space:pre-wrap;word-break:break-all;font-size:12px;line-height:1.5;color:#E8E0CF;max-height:440px;overflow:auto;background:#0B0705;padding:10px;border:1px solid var(--line)}
+</style>
 <style>.panel.whale-panel{background:#30221c}.panel.whale-panel .bg{object-fit:cover;transform:none!important}.panel.whale-panel .tome{visibility:hidden}.panel.whale-panel .cap{z-index:4}.marine-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transform:perspective(1100px) rotateX(var(--wx,0deg)) rotateY(var(--wy,0deg));transition:transform .15s ease-out;z-index:2}html.calm .marine-layer{transform:none!important}.marine-layer.cut{filter:drop-shadow(10px 14px 10px rgba(20,12,6,.45))}@media(prefers-reduced-motion:reduce){.marine-layer{transform:none!important}}</style><style>.firstfacts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:#eee7d8}.firstfacts b{color:#f5d69b;margin-right:6px}.storypaper{background:#f5ead4;color:#33281f;padding:clamp(16px,2vw,28px);border:3px double #98774e;border-radius:3px;margin:16px 0 22px;line-height:1.85}.storypaper p+p{margin-top:12px}.storytiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-top:20px}.storytiles div{border:1px solid #ad9673;padding:10px;text-align:center;display:grid;gap:4px}.storytiles span{font-size:28px}.storytiles b{font-size:13px}.firstfacts a{color:#eee7d8}.chap .storypaper{max-width:100%}</style><style>.storytiles div{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px}.storytiles span,.storytiles b{display:block;width:100%;text-align:center}.storytiles b{overflow-wrap:anywhere}.chap h2.summary-title{font-size:clamp(22px,3vw,34px);margin:0 0 12px}.shelf:not(.ready){visibility:hidden}.shelf:not(.ready) .book.open .cv{animation:none}</style><style>.chap{color:#302117}.chap .bar{border-color:#79563d}.chap .bar a,.chap .btn{color:#302117}.chap .btn{border-color:#79563d}.chap .btn:hover{background:#513625;color:#fff4e4}.chap .tag{color:#513625;border-color:#967457}.storypaper{background:#F3E5D0;border-color:#9C7957;color:#33251b}.storytiles div{background:#E9D5BB;border-color:#B29473}.chap::before{background:var(--pg)}</style><style>.chap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,2.6vw,40px);align-items:start;grid-template-rows:auto auto;min-height:100vh}.chap .info{min-width:0;align-self:start}.chap .panel{width:100%;aspect-ratio:1;min-height:0;align-self:center;position:relative;top:auto}.chap .summary-title{line-height:1.3}.chap .one{margin-bottom:14px}.chap .storypaper{margin:12px 0 18px;padding:clamp(14px,1.5vw,24px)}.storytiles{margin:0 0 20px;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.storytiles div{min-height:84px;padding:8px 5px;justify-content:center}.storytiles span{font-size:25px;line-height:1.25}.storytiles b{font-size:12px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}.storytiles[style="--tile-count:7"]{grid-template-columns:repeat(4,minmax(0,1fr))}.storytiles[style="--tile-count:7"] div:nth-child(5){grid-column:1}.storytext{border-top:1px solid #b29473;padding-top:16px;line-height:1.8;font-size:clamp(14px,1.1vw,17px)}.storytext p+p{margin-top:12px}@media(max-width:900px){.chap{grid-template-columns:1fr;min-height:0}.chap .panel{position:relative;top:auto;max-width:560px;justify-self:center}.storytiles[style="--tile-count:7"]{grid-template-columns:repeat(3,minmax(0,1fr))}.storytiles[style="--tile-count:7"] div:nth-child(5){grid-column:auto}}@media(max-width:480px){.storytiles,.storytiles[style="--tile-count:7"]{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><style>.chap{--paper:#F7F0E2;--tile:#E5E9E9;--accent:#344D65;--edge:#8398AA;color:var(--accent)}.chap#ch-1{--paper:#F5EFF5;--tile:#E4DCEB;--accent:#49355D;--edge:#9984AD}.chap#ch-2{--paper:#FAEEE6;--tile:#EDD6D0;--accent:#713C47;--edge:#B28688}.chap#ch-3{--paper:#F3F2E5;--tile:#DCE5D4;--accent:#34543F;--edge:#849C81}.chap .storypaper{background:var(--paper);border-color:var(--edge);color:#302923}.chap .storytiles div{background:var(--tile);border-color:var(--edge);color:var(--accent)}.chap .storytext{border-color:var(--edge)}.chap .bar,.chap .tag{border-color:var(--edge);color:var(--accent)}.chap .bar a,.chap .btn{color:var(--accent);border-color:var(--accent)}.chap .btn:hover{background:var(--accent);color:#fff}.chap .summary-title,.chap .one{color:var(--accent)}</style><style>
 .chap{--wash1:#e6edf1;--wash2:#a8bdcf;--wash3:#c6d6e0;--pattern:rgba(48,76,105,.10)}
 .chap#ch-1{--wash1:#eee5f4;--wash2:#b6a3ce;--wash3:#d9cce5;--pattern:rgba(83,53,115,.10)}
@@ -361,6 +406,7 @@ html{overflow-anchor:none;scrollbar-gutter:stable}
 <span class="brand">OH Hyeri’s Bookshelf</span>
 <div class="ctrl">
 <a class="btn" href="#about">책장에 대하여</a>
+<a class="btn" href="#vault">🔒 비공개 서재</a>
 <button class="btn" id="motion" type="button" aria-pressed="false">움직임 끄기</button>
 </div>
 </header>
@@ -388,6 +434,59 @@ html{overflow-anchor:none;scrollbar-gutter:stable}
 </div>
 
 <main id="chapters"></main>
+
+<!-- ===== 과제 8: 여기부터 비공개 서재(패스키로 잠김) ===== -->
+<section class="vault bleed" id="vault" aria-labelledby="vault-h">
+<div class="vault-in">
+<p class="vault-line" aria-hidden="true"><span>여기까지 공개 소개</span><span class="lock">🔒 여기부터 비공개 · 패스키로 잠김</span></p>
+<h2 id="vault-h">나만의 비공개 서재</h2>
+<p class="vault-lead">위의 책장은 누구나 볼 수 있는 공개 소개입니다. 이 칸만 패스키로 잠겨 있고, 비밀번호는 쓰지 않습니다. 안에 든 자료는 과제용으로 만들어 넣은 예시이며 실제 개인정보는 없습니다.</p>
+
+<div class="vault-box" id="vault-out">
+<div class="vb-col">
+<h3>패스키로 들어가기</h3>
+<p class="muted">등록해 둔 기기(휴대폰·노트북·보안 키)로 확인하면 열립니다.</p>
+<button class="vbtn primary" id="pk-login" type="button">패스키로 들어가기</button>
+</div>
+<div class="vb-col">
+<h3>처음 등록하기</h3>
+<p class="muted">계정 이름과, 이 패스키를 알아볼 이름을 정해 주세요.</p>
+<label class="fld">계정 이름 <small>(영어 소문자·숫자·하이픈)</small><input id="pk-user" type="text" autocomplete="username webauthn" maxlength="24" placeholder="hyeri" spellcheck="false"></label>
+<label class="fld">패스키 이름<input id="pk-name" type="text" maxlength="30" placeholder="내 노트북 Chrome"></label>
+<button class="vbtn" id="pk-register" type="button">패스키 만들기</button>
+</div>
+</div>
+
+<div class="vault-box hidden" id="vault-in" aria-live="polite">
+<div class="vi-head"><p><b id="vi-owner"></b> 계정으로 들어와 있습니다 <span class="muted" id="vi-session"></span></p><button class="vbtn" id="pk-logout" type="button">로그아웃</button></div>
+<h3>비공개 자료 <span class="muted" id="vi-count"></span></h3>
+<ul class="items" id="vi-items"></ul>
+<h3>등록한 패스키</h3>
+<p class="muted">기기를 잃어버릴 때를 대비해 패스키를 두 개 이상 등록해 두세요. 마지막 하나는 지울 수 없습니다(지우면 이 계정에 다시 들어올 방법이 없어지기 때문).</p>
+<div class="tbl"><table><thead><tr><th>이름</th><th>저장된 곳</th><th>등록한 날</th><th>마지막 사용</th><th>서버에 저장된 값</th><th></th></tr></thead><tbody id="vi-keys"></tbody></table></div>
+<div class="add"><label class="fld">새 패스키 이름<input id="pk-name2" type="text" maxlength="30" placeholder="내 휴대폰"></label><button class="vbtn" id="pk-add" type="button">패스키 추가</button></div>
+</div>
+
+<p class="vault-msg" id="vault-msg" role="status"></p>
+
+<details class="lab" id="lab">
+<summary>검증 기록 (요청과 응답)</summary>
+<p class="muted">과제 확인용 실험 버튼입니다. 모든 인증 요청과 응답이 아래에 기록됩니다. 세션 쿠키는 HttpOnly라 페이지에서도 값을 읽을 수 없고, 서버가 돌려주는 값도 앞 4자리만 남기고 가립니다.</p>
+<div class="lab-btns">
+<button class="vbtn" type="button" data-lab="nologin">① 로그인 없이 비공개 자료 요청</button>
+<span class="lab-other"><input id="lab-other" type="text" maxlength="24" placeholder="다른 계정 이름" spellcheck="false" aria-label="다른 계정 이름"><button class="vbtn" type="button" data-lab="other-url">② 주소에 다른 계정 적어 요청</button><button class="vbtn" type="button" data-lab="other-body">③ 본문에 다른 계정 적어 요청</button></span>
+<button class="vbtn" type="button" data-lab="replay">④ 방금 쓴 질문으로 다시 로그인</button>
+<button class="vbtn" type="button" data-lab="badsig">⑤ 서명을 바꿔 로그인(실패 확인)</button>
+<button class="vbtn" type="button" data-lab="after-logout">⑥ 로그아웃 뒤 같은 세션으로 요청</button>
+</div>
+<div class="lab-tools"><button class="vbtn" type="button" id="lab-copy">기록 복사</button><button class="vbtn" type="button" id="lab-clear">기록 지우기</button></div>
+<h3>받은 질문(challenge) 값</h3>
+<ol class="chal" id="lab-chal"></ol>
+<pre class="log" id="lab-log" tabindex="0" aria-label="요청과 응답 기록"></pre>
+</details>
+</div>
+</section>
+<!-- ===== 비공개 서재 끝 ===== -->
 
 <footer class="foot bleed" id="contact" aria-labelledby="contact-h">
 <div class="plank" id="plank2" aria-hidden="true"></div>
@@ -600,5 +699,133 @@ requestAnimationFrame(measure);document.fonts?.ready.then(measure);if(typeof Res
 }
 root.addEventListener('click',e=>{const btn=e.target.closest('.storypaper .labpager button');if(!btn||btn.disabled)return;const x=window.scrollX,y=window.scrollY;requestAnimationFrame(()=>{window.scrollTo({left:x,top:y,behavior:'instant'});});},true);
 })();
-</script></body>
+</script><script id="private-shelf-js">
+/* 과제 8: 비공개 서재 — 패스키(WebAuthn) 화면 쪽 코드. 외부 라이브러리 없이 브라우저 기본 기능만 씁니다. */
+(()=>{
+const $=id=>document.getElementById(id);
+const msg=(t,err)=>{const m=$('vault-msg');m.textContent=t;m.classList.toggle('err',!!err)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(!window.PublicKeyCredential){msg('이 브라우저는 패스키를 지원하지 않습니다.',true);}
+
+// base64url ↔ 바이트
+const b2u=b=>{const s=String(b).replace(/-/g,'+').replace(/_/g,'/');const p=s+'==='.slice((s.length+3)%4);return Uint8Array.from(atob(p),c=>c.charCodeAt(0)).buffer};
+const u2b=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+
+// ── 검증 기록 ─────────────────────────
+const logLines=[];
+const maskDeep=v=>JSON.parse(JSON.stringify(v??null,(k,x)=>{
+  if(typeof x==='string'&&/^(session|token|cookie)$/i.test(k))return x.slice(0,4)+'…(가림)';
+  if(typeof x==='string'&&x.length>120)return x.slice(0,48)+'…('+x.length+'자 중 일부)';
+  return x}));
+function addLog(title,method,url,status,reqBody,resBody){
+  const t=new Date().toLocaleTimeString('ko-KR',{hour12:false});
+  const line=`[${t}] ${title}\n→ ${method} ${url}`+(reqBody!==undefined?`\n  보낸 본문: ${JSON.stringify(maskDeep(reqBody))}`:'')+`\n← ${status}  ${JSON.stringify(maskDeep(resBody))}\n`;
+  logLines.push(line);$('lab-log').textContent=logLines.join('\n');$('lab-log').scrollTop=1e9;
+}
+const chals=[];
+function addChal(flow,c){chals.push(`${flow}: ${c}`);$('lab-chal').innerHTML=chals.map(x=>`<li><code>${esc(x)}</code></li>`).join('')}
+
+async function api(title,path,{method='POST',body}={}){
+  const url='/api/auth/'+path;
+  const r=await fetch(url,{method,credentials:'same-origin',headers:body!==undefined?{'Content-Type':'application/json'}:{},body:body!==undefined?JSON.stringify(body):undefined});
+  let j=null;try{j=await r.json()}catch{}
+  addLog(title,method,url,r.status,body,j);
+  return {status:r.status,ok:r.ok,data:j||{}};
+}
+
+const credToJSON=c=>{const r=c.response;const o={id:c.id,rawId:u2b(c.rawId),type:c.type,clientExtensionResults:c.getClientExtensionResults?c.getClientExtensionResults():{},authenticatorAttachment:c.authenticatorAttachment||undefined,response:{clientDataJSON:u2b(r.clientDataJSON)}};
+  if(r.attestationObject){o.response.attestationObject=u2b(r.attestationObject);o.response.transports=r.getTransports?r.getTransports():[]}
+  else{o.response.authenticatorData=u2b(r.authenticatorData);o.response.signature=u2b(r.signature);o.response.userHandle=r.userHandle?u2b(r.userHandle):undefined}
+  return o};
+
+// ── 등록(처음 또는 추가) ──────────────────
+async function register(nameInput,userInput){
+  const body={name:nameInput.value.trim()};
+  if(userInput)body.username=userInput.value.trim().toLowerCase();
+  const o=await api('등록 질문 받기','register/options',{body});
+  if(!o.ok){msg(o.data.error||'등록을 시작하지 못했습니다.',true);return}
+  const opt=o.data.options;addChal('등록',opt.challenge);
+  const pk={...opt,challenge:b2u(opt.challenge),user:{...opt.user,id:b2u(opt.user.id)},
+    excludeCredentials:(opt.excludeCredentials||[]).map(c=>({...c,id:b2u(c.id)}))};
+  let cred;
+  try{cred=await navigator.credentials.create({publicKey:pk})}
+  catch(e){
+    await api('등록 취소 → 질문 폐기','register/cancel',{body:{challenge:opt.challenge}});
+    msg(e.name==='InvalidStateError'?'이 기기에는 이미 이 계정의 패스키가 있습니다. 다른 기기나 관리자로 추가해 주세요. 아무것도 저장하지 않았습니다.':'등록을 취소했습니다. 아무것도 저장하지 않았습니다.',true);
+    addLog('브라우저: 등록 창 닫힘/실패','-','(브라우저 안)','-',undefined,{error:e.name});
+    return}
+  const v=await api('등록 응답 보내기(공개키 저장)','register/verify',{body:{name:body.name,response:credToJSON(cred)}});
+  if(!v.ok){msg(v.data.error||'등록 확인에 실패했습니다.',true);return}
+  msg(`패스키 「${v.data.savedOnServer.name}」를 등록했습니다. 서버에는 공개키만 저장했습니다.`);
+  nameInput.value='';await refresh();
+}
+
+// ── 로그인 ──────────────────────────────
+let lastLogin=null; // 검증용: 직전에 쓴 로그인 응답(같은 질문 재사용 실험)
+async function login(){
+  const o=await api('로그인 질문 받기','login/options');
+  if(!o.ok){msg(o.data.error||'로그인을 시작하지 못했습니다.',true);return}
+  const opt=o.data.options;addChal('로그인',opt.challenge);
+  let cred;
+  try{cred=await navigator.credentials.get({publicKey:{...opt,challenge:b2u(opt.challenge),allowCredentials:(opt.allowCredentials||[]).map(c=>({...c,id:b2u(c.id)}))}})}
+  catch(e){msg('로그인을 취소했습니다.',true);return}
+  const body={response:credToJSON(cred)};
+  const v=await api('서명 보내기(공개키로 확인)','login/verify',{body});
+  if(!v.ok){msg(v.data.error||'로그인에 실패했습니다.',true);return}
+  lastLogin=body;msg(`「${v.data.usedPasskey}」 패스키로 들어왔습니다.`);await refresh();
+}
+
+// ── 화면 갱신 ────────────────────────────
+const fmt=d=>d?new Date(d).toLocaleString('ko-KR',{dateStyle:'medium',timeStyle:'short'}):'—';
+async function refresh(){
+  const me=await api('지금 상태 확인','me',{method:'GET'});
+  const inside=!!me.data.loggedIn;
+  $('vault-out').classList.toggle('hidden',inside);$('vault-in').classList.toggle('hidden',!inside);
+  if(!inside){$('vi-items').innerHTML='';$('vi-keys').innerHTML='';return}
+  $('vi-owner').textContent=me.data.username;$('vi-session').textContent=`(세션 ${me.data.session})`;
+  const p=await api('비공개 자료 읽기','private',{method:'GET'});
+  $('vi-count').textContent=p.ok?`${p.data.count}개`:'';
+  $('vi-items').innerHTML=(p.data.items||[]).map(i=>`<li><span class="k">${esc(i.kind)}</span><b>${esc(i.title)}</b><p>${esc(i.body)}</p></li>`).join('');
+  const k=await api('내 패스키 목록','passkeys',{method:'GET'});
+  $('vi-keys').innerHTML=(k.data.passkeys||[]).map(x=>`<tr><td><b>${esc(x.name)}</b><br><span class="muted">${esc(x.idShort)}</span></td><td>${esc(x.storedIn)}${x.synced?' · 동기화됨':''}</td><td>${fmt(x.createdAt)}</td><td>${fmt(x.lastUsedAt)}</td><td><details><summary>공개키 보기 (${x.storedPublicKey.bytes}바이트)</summary><code>${esc(x.storedPublicKey.value)}</code></details></td><td><button class="vbtn" type="button" data-del="${esc(x.id)}" data-name="${esc(x.name)}">지우기</button></td></tr>`).join('');
+}
+
+$('pk-register').onclick=()=>register($('pk-name'),$('pk-user'));
+$('pk-add').onclick=()=>register($('pk-name2'),null);
+$('pk-login').onclick=login;
+$('pk-logout').onclick=async()=>{await api('로그아웃','logout');lastLogin=null;msg('로그아웃했습니다.');await refresh()};
+$('vi-keys').onclick=async e=>{const b=e.target.closest('[data-del]');if(!b)return;
+  if(!confirm(`패스키 「${b.dataset.name}」를 지울까요? 지운 패스키로는 더 이상 들어올 수 없습니다.`))return;
+  const r=await api('패스키 지우기','passkeys/delete',{body:{id:b.dataset.del}});
+  msg(r.ok?`「${r.data.deleted}」를 지웠습니다. 남은 패스키 ${r.data.remaining}개.`:r.data.error,!r.ok);await refresh()};
+
+// ── 검증 실험 버튼 ─────────────────────────
+const labs={
+  async nologin(){ // 쿠키 없이 요청
+    const r=await fetch('/api/auth/private',{credentials:'omit'});let j=null;try{j=await r.json()}catch{}
+    addLog('① 로그인 없이(쿠키 빼고) 비공개 자료 요청','GET','/api/auth/private',r.status,undefined,j)},
+  async 'other-url'(){const o=$('lab-other').value.trim().toLowerCase()||'someone-else';
+    await api('② 주소에 다른 계정 이름을 적어 요청','private?user='+encodeURIComponent(o),{method:'GET'})},
+  async 'other-body'(){const o=$('lab-other').value.trim().toLowerCase()||'someone-else';
+    await api('③ 본문에 다른 계정 이름을 적어 요청','private',{body:{user:o}})},
+  async replay(){if(!lastLogin){msg('먼저 패스키로 로그인한 뒤 눌러 주세요.',true);return}
+    await api('④ 방금 로그인에 쓴 응답(같은 질문)을 다시 보내기','login/verify',{body:lastLogin})},
+  async badsig(){const o=await api('⑤-1 새 로그인 질문 받기','login/options');addChal('로그인(실험)',o.data.options.challenge);
+    let cred;try{cred=await navigator.credentials.get({publicKey:{...o.data.options,challenge:b2u(o.data.options.challenge),allowCredentials:[]}})}catch{msg('취소했습니다.',true);return}
+    const body={response:credToJSON(cred)};const s=b2u(body.response.response.signature);const a=new Uint8Array(s);a[a.length-1]^=1;body.response.response.signature=u2b(a);
+    await api('⑤-2 서명 마지막 바이트를 바꿔 보내기','login/verify',{body})},
+  async 'after-logout'(){
+    const me=await api('⑥-1 로그아웃 전 확인','me',{method:'GET'});
+    if(!me.data.loggedIn){msg('먼저 로그인한 뒤 눌러 주세요.',true);return}
+    await api('⑥-2 로그아웃(브라우저 쿠키는 일부러 남김)','logout?keepCookie=1');
+    await api('⑥-3 같은 세션 쿠키로 비공개 자료 다시 요청','private',{method:'GET'});
+    await api('⑥-4 실험 끝: 남은 쿠키 지우기','logout');await refresh()},
+};
+document.querySelector('.lab-btns').onclick=e=>{const b=e.target.closest('[data-lab]');if(b)labs[b.dataset.lab]()};
+$('lab-copy').onclick=()=>navigator.clipboard.writeText(logLines.join('\n')).then(()=>msg('기록을 복사했습니다.'));
+$('lab-clear').onclick=()=>{logLines.length=0;chals.length=0;$('lab-log').textContent='';$('lab-chal').innerHTML=''};
+refresh();
+})();
+</script>
+</body>
 </html>
