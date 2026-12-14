@@ -75,6 +75,7 @@ ChatGPT와 Claude가 번갈아 작업할 때 **지금 어디까지 왔는지**�
 | 2026-12-02 | ChatGPT | main의 index.html에서 3·4번째 책을 ALEPH 소개 및 실습 기록으로 변경. 기존 표지와 1·2번째 책 유지 | GitHub 재조회로 내용 확인, 실제 배포 및 브라우저 검증 미완료 | Vercel 배포 확인 및 전체 보고서 세부 검토 |
 | 2026-12-06 | Claude | `main`: 책 번호를 0·1·3·4권에서 1·2·3·4권으로 정리(자기소개 1권, 나의 태도 2권), 코드 안 숨은 공개·비공개 목록을 화면 맨 아래 목록과 같게 통일 | 로컬 브라우저 1366×768·1920×1080: 끈 번호 1~4, 첫 화면 기준·가로 넘침 0·오류 0 | Supabase 대시보드에서 예전 publishable 키 비활성화(사용자) |
 | 2026-12-14 | Claude | `passkey-lock`: 과제 8 패스키로 잠근 비공개 서재 추가(화면 맨 아래 #vault, 서버 api/auth.js·lib/handler.js, 표 db/schema.sql). 공개 소개 부분은 그대로 | 로컬 가상 인증기로 25개 확인 통과 | DB 접속값은 Vercel 환경 변수 DATABASE_URL에만 있음 |
+| 2026-12-14 | Claude | 새 저장소 `ohhyeri-bookshelf-private`(main)로 복사: 과제 1 소개 페이지 + 과제 8 비공개 서재. 주소 ohhyeri-bookshelf-private.vercel.app. 원래 저장소·주소는 그대로 | 배포 후 health·401 확인 | DATABASE_URL은 새 Vercel 프로젝트 환경 변수에만 있음 |
 
 ### 기록 쓰는 법
 
